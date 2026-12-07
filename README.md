@@ -27,7 +27,7 @@ On a slow disk, the first page load in `npm run dev` can take a while. To speed 
 All copy lives in `src/content/`:
 
 - `site.ts`: name, role, contact details, LinkedIn, CV link, the hero texts ("designer" / "<coder>") and the "What I do" cards.
-- `projects.ts`: projects. The first one is shown as the featured project.
+- `projects.ts`: projects, in display order. Those with `featured: true` are shown as large cards, the rest in a grid below.
 
 ## The hero
 

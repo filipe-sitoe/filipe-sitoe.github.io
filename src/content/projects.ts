@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import beyondTheBlue from "@/assets/projects/beyond-the-blue.webp";
 import beyondTheContent from "@/assets/projects/beyond-the-content.webp";
 
 export type Project = {
@@ -10,9 +11,10 @@ export type Project = {
   /** Homepage screenshot, 16:10. */
   image: StaticImageData;
   stack: string[];
+  /** Shown as a large card. The other projects go in a grid below. */
+  featured?: boolean;
 };
 
-/** The first project is shown as the featured one. */
 export const projects: Project[] = [
   {
     name: "Beyond The Content",
@@ -23,5 +25,17 @@ export const projects: Project[] = [
     url: "https://beyondthecontent.co.mz",
     image: beyondTheContent,
     stack: ["Next.js", "React"],
+    featured: true,
+  },
+  {
+    name: "BeyondtheBlue",
+    subtitle: "NASA Space Apps Challenge",
+    year: "2026",
+    description:
+      "A public web tool that turns NASA's SPHEREx infrared sky survey into short films, so anyone can spot stars and brown dwarfs that moved and see their spectra.",
+    url: "https://beyondtheblue.onrender.com",
+    image: beyondTheBlue,
+    stack: ["Python", "FastAPI", "Astropy", "JavaScript"],
+    featured: true,
   },
 ];

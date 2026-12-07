@@ -12,7 +12,8 @@ const linkOverlay =
   "after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-coral";
 
 export function Work() {
-  const [featured, ...others] = projects;
+  const featured = projects.filter((project) => project.featured);
+  const others = projects.filter((project) => !project.featured);
 
   return (
     <section id="work" aria-labelledby="work-title" className="scroll-mt-16 bg-surface">
@@ -21,15 +22,21 @@ export function Work() {
           Selected work
         </SectionHeading>
 
-        <FeaturedProject project={featured} />
-
-        <ul className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {others.map((project, index) => (
-            <li key={project.name} data-reveal style={revealDelay(index * 120)} className="flex">
-              <ProjectCard project={project} />
-            </li>
+        <div className="mt-14 space-y-8">
+          {featured.map((project) => (
+            <FeaturedProject key={project.name} project={project} />
           ))}
-        </ul>
+        </div>
+
+        {others.length > 0 && (
+          <ul className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((project, index) => (
+              <li key={project.name} data-reveal style={revealDelay(index * 120)} className="flex">
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
+        )}
       </Container>
     </section>
   );
@@ -44,7 +51,7 @@ function Screenshot({ project, sizes }: { project: Project; sizes: string }) {
         fill
         sizes={sizes}
         placeholder="blur"
-        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        className="object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
     </div>
   );
@@ -54,9 +61,11 @@ function FeaturedProject({ project }: { project: Project }) {
   return (
     <article
       data-reveal
-      className={`${card} mt-14 grid grid-cols-1 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]`}
+      className={`${card} grid grid-cols-1 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]`}
     >
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-surface lg:border-r lg:border-b-0">
+      {/* Stretches to the card's height when the text column is taller than the 16:10 image;
+          the explicit width stops the aspect ratio from widening it past its column. */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface lg:self-stretch lg:border-r lg:border-b-0">
         <Screenshot project={project} sizes="(min-width: 1152px) 670px, (min-width: 1024px) 60vw, 100vw" />
       </div>
 
