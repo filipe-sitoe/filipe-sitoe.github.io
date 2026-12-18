@@ -9,15 +9,17 @@ const links = [
 ];
 
 export function Contact() {
-  // On phones the section fills the screen below the 4rem header, so at the bottom of the
-  // page only the dark section and the footer are visible. lvh: the browser bar is hidden there.
+  // The section and the footer together fill the screen below the 4rem header, so at the
+  // bottom of the page the content sits centred between the header and the footer.
+  // The padding is only a minimum for short screens. lvh: the browser bar is hidden there.
+  // +1px tucks the top edge under the header: at 150% zoom it otherwise showed as a grey line.
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="scroll-mt-16 bg-ink text-white max-md:flex max-md:min-h-[calc(100lvh-4rem)] max-md:flex-col max-md:justify-center"
+      className="flex min-h-[calc(100lvh-4rem-var(--footer-h)+1px)] scroll-mt-16 flex-col justify-center bg-ink text-white"
     >
-      <Container className="py-24 text-center lg:py-32">
+      <Container className="py-16 text-center">
         <h2
           id="contact-title"
           data-reveal

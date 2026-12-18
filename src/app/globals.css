@@ -10,7 +10,16 @@
   --ink: #0d0d0e;
   --coral: #c2502f;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Footer height, so Contact can fill the screen between the header and the footer.
+     Phones stack the two footer lines; from sm they sit on one row. */
+  --footer-h: 6.75rem;
   color-scheme: light;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --footer-h: 5.25rem;
+  }
 }
 
 @theme inline {
