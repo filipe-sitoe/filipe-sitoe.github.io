@@ -27,7 +27,8 @@ On a slow disk, the first page load in `npm run dev` can take a while. To speed 
 All copy lives in `src/content/`:
 
 - `site.ts`: name, role, contact details, LinkedIn, CV link, the hero texts ("designer" / "<coder>") and the "What I do" cards.
-- `projects.ts`: projects, in display order. Those with `featured: true` are shown as large cards, the rest in a grid below.
+- `projects.ts`: homepage projects, in display order. Those with `featured: true` are shown as large cards, the rest in a grid below.
+- `more-projects.ts`: the "More projects" page (`/projects`): development projects (same fields as above), graphic design by client, presentations and technical drawings.
 
 ## The hero
 
@@ -40,6 +41,9 @@ Elements marked with `data-reveal` rise in the first time they scroll into view 
 ## Assets
 
 - `src/assets/projects/`: project screenshots (16:10, WebP).
+- `src/assets/projects/design/`: graphic design pieces and technical drawings (WebP, up to 2000 px wide, any proportion).
+- `src/assets/projects/design/slides/<presentation>/`: one 1600×900 WebP per slide (`01.webp`, `02.webp`…). Every image in the folder is shown, in file name order; the first one is the cover.
+- `src/assets/projects/more projects/`: original design files. Git ignores this folder because of its size, so keep a backup elsewhere.
 - `public/cv/Filipe-Sitoe-CV.pdf`: CV, opened in a new tab by the "View CV" buttons.
 - `src/app/opengraph-image.png`: social preview image (1200×630).
 - `src/app/icon.svg`, `src/app/apple-icon.png`: favicon and iOS icon.

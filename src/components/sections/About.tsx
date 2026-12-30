@@ -6,12 +6,12 @@ import { revealDelay } from "@/lib/reveal";
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="scroll-mt-16">
-      <Container className="py-20 lg:py-28">
+      <Container className="py-16 lg:py-24">
         <SectionHeading id="about-title" className="text-muted">
           What I do
         </SectionHeading>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {disciplines.map((discipline, index) => (
             <article
               key={discipline.title}

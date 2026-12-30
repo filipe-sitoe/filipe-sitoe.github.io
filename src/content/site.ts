@@ -6,6 +6,7 @@ export const site = {
   description:
     "Designer and full stack developer based in Maputo, Mozambique. I design and build websites and web platforms, from the first sketch to the final line of code.",
   email: "filipemaiangasitoe@outlook.com",
+  phone: "+258 84 623 8801",
   whatsapp: "https://wa.me/258846238801",
   linkedin: "https://www.linkedin.com/in/filipe-sitoe/",
   /** PDF in the public/ folder, opened in a new tab. */

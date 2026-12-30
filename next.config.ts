@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
     // On slow disks (HDD) the persistent dev cache can crash Turbopack with
     // "task is missing in memory or persistent storage". The build cache stays on.
     turbopackFileSystemCacheForDev: false,
+    // Hides the upgrade reminders, including the "1 Insight" badge about security fixes for Next.js.
+    // Check for them now and then with `npm audit`.
+    agentUpgrade: false,
   },
 };
 

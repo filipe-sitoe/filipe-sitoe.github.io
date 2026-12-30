@@ -1,24 +1,37 @@
+import Link from "next/link";
 import { LinkedInIcon } from "@/components/ui/icons";
 import { site } from "@/content/site";
 import { Container } from "./Container";
+import { HomeLink } from "./HomeLink";
 
 const navigation = [
-  { href: "#work", label: "Work" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
 ];
 
-export function Header() {
+const linkClass = "transition-colors hover:text-white";
+
+export function Header({ isHome }: { isHome: boolean }) {
   return (
     <header className="sticky top-0 z-50 bg-ink text-white">
-      <Container className="flex h-16 items-center justify-center gap-7 sm:gap-10">
+      <Container className="relative flex h-16 items-center justify-center gap-7 sm:gap-10">
+        {!isHome && <HomeLink />}
         <nav aria-label="Main">
           <ul className="flex items-center gap-7 text-[15px] text-white/75 sm:gap-10">
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="transition-colors hover:text-white">
-                  {item.label}
-                </a>
+            {navigation.map(({ id, label }) => (
+              <li key={id}>
+                {/* Every page has the Contact section (see PageShell.tsx); the others are on the homepage.
+                    Plain anchors within the page: <Link> does not scroll to the same section twice in a row. */}
+                {isHome || id === "contact" ? (
+                  <a href={`#${id}`} className={linkClass}>
+                    {label}
+                  </a>
+                ) : (
+                  <Link href={`/#${id}`} className={linkClass}>
+                    {label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

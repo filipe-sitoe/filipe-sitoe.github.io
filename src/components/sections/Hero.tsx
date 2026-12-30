@@ -14,8 +14,9 @@ export function Hero() {
 
       <HeroSplit />
 
-      <div className="border-t border-border">
-        <Container className="py-16 text-center sm:py-20">
+      {/* Fills the screen below the 4rem header. */}
+      <div className="flex min-h-[calc(100svh-4rem)] flex-col justify-center border-t border-border">
+        <Container className="py-16 text-center">
           <p data-reveal className="text-3xl font-semibold tracking-tight sm:text-4xl">
             {hero.greeting}
           </p>
@@ -32,7 +33,8 @@ export function Hero() {
               View CV
               <span className="sr-only"> (opens in a new tab)</span>
             </ButtonLink>
-            <ButtonLink href="#contact" variant="secondary">
+            {/* On a phone, opens the dialler with the number, ready to call or save. */}
+            <ButtonLink href={`tel:${site.phone.replaceAll(" ", "")}`} title={site.phone} variant="secondary">
               Get in touch
               <ArrowRightIcon />
             </ButtonLink>

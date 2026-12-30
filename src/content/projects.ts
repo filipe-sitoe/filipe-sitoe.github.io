@@ -5,11 +5,13 @@ import beyondTheContent from "@/assets/projects/beyond-the-content.webp";
 export type Project = {
   name: string;
   subtitle?: string;
-  year: string;
+  year?: string;
   description: string;
   url: string;
-  /** Homepage screenshot, 16:10. */
+  /** Homepage screenshot, usually 16:10. Large cards follow its proportions. */
   image: StaticImageData;
+  /** Keep the middle of the screenshot when it has to be cropped, instead of the left side. */
+  centerImage?: boolean;
   stack: string[];
   /** Shown as a large card. The other projects go in a grid below. */
   featured?: boolean;

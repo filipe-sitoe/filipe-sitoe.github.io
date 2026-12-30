@@ -20,6 +20,9 @@
 # production
 /build
 
+# original design files (130 MB); the site uses the optimised copies in src/assets/projects/design/
+/src/assets/projects/more projects/
+
 # misc
 .DS_Store
 *.pem
