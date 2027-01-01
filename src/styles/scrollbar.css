@@ -1,0 +1,109 @@
+@layer base {
+  html {
+    --scrollbar-thumb: color-mix(in srgb, white 14%, var(--ink));
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--scrollbar-thumb) var(--ink);
+      scrollbar-width: thin;
+    }
+  }
+
+  html::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--ink);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+  }
+
+  html::-webkit-scrollbar-thumb:hover,
+  html::-webkit-scrollbar-thumb:active {
+    background: color-mix(in srgb, white 30%, var(--ink));
+  }
+}
+
+.scrollbar {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-scrollbar]:has(.scrollbar) {
+    scrollbar-width: none;
+  }
+
+  html[data-scrollbar]:has(.scrollbar)::-webkit-scrollbar {
+    display: none;
+  }
+
+  html[data-scrollbar] .scrollbar:not([data-idle]) {
+    --thumb: var(--ink);
+    --thumb-hover: color-mix(in srgb, var(--ink), white 30%);
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    clip-path: inset(0);
+    pointer-events: none;
+  }
+
+  html[data-scrollbar] .scrollbar[data-dark]:not([data-idle]) {
+    --thumb: white;
+    --thumb-hover: color-mix(in srgb, white, var(--ink) 25%);
+  }
+
+  .scrollbar-track {
+    position: fixed;
+    top: 4rem;
+    right: 0;
+    bottom: calc(var(--footer-h) + 1px);
+    width: 10px;
+    container-type: size;
+  }
+
+  .scrollbar-slider {
+    --length: max(2.5rem, var(--scrollbar-ratio, 0) * 100cqh);
+    --travel: max(0px, 100cqh - var(--length));
+    height: var(--travel);
+    translate: 0 calc(var(--travel) * var(--scrollbar-progress, 0));
+  }
+
+  .scrollbar-thumb {
+    height: var(--length);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--thumb) padding-box;
+    pointer-events: auto;
+  }
+
+  html:is([data-scrollbar-hover], [data-scrollbar-dragging]) .scrollbar-thumb {
+    background-color: var(--thumb-hover);
+  }
+
+  html[data-scrollbar-dragging] {
+    user-select: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scrollbar-slider {
+      animation: scrollbar-move linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes scrollbar-move {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 var(--travel);
+  }
+}

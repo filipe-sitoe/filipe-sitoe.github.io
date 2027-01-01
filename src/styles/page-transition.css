@@ -1,0 +1,131 @@
+@keyframes work-corners {
+  from {
+    border-radius: 1rem;
+  }
+}
+
+@keyframes work-darken {
+  from {
+    background-color: transparent;
+  }
+}
+
+@keyframes work-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+html:active-view-transition-type(open-work, close-work) {
+  --work-time: 0.75s;
+  --work-ease: cubic-bezier(0.65, 0, 0.15, 1);
+
+  & header {
+    view-transition-name: site-header;
+  }
+
+  &::view-transition-group(site-header) {
+    animation: none;
+    z-index: 1;
+  }
+
+  &::view-transition-old(site-header) {
+    display: none;
+  }
+
+  &::view-transition-new(site-header) {
+    animation: none;
+  }
+
+  &::view-transition-group(.work-card) {
+    animation-duration: var(--work-time);
+    animation-timing-function: var(--work-ease);
+  }
+
+  &::view-transition-image-pair(.work-card) {
+    overflow: clip;
+    background: var(--ink);
+    animation: work-corners var(--work-time) var(--work-ease) both;
+  }
+
+  &::view-transition-old(.work-card),
+  &::view-transition-new(.work-card) {
+    height: 100%;
+    mix-blend-mode: normal;
+  }
+
+  &::view-transition-old(.work-card) {
+    object-fit: contain;
+    animation: work-leave calc(var(--work-time) * 0.45) ease-out both;
+  }
+
+  &::view-transition-new(.work-card) {
+    object-fit: cover;
+    animation: fade calc(var(--work-time) * 0.6) ease-out calc(var(--work-time) * 0.4) both;
+  }
+}
+
+html:active-view-transition-type(open-work)::view-transition-old(.work-page) {
+  animation: none;
+  background: var(--background);
+}
+
+html:active-view-transition-type(close-work) {
+  &::view-transition-old(.work-page) {
+    animation: work-leave 0.15s ease-out both;
+  }
+
+  &::view-transition-image-pair(.work-card) {
+    animation-direction: reverse;
+  }
+
+  &::view-transition-old(.work-card) {
+    object-fit: cover;
+  }
+
+  &::view-transition-new(.work-card) {
+    object-fit: contain;
+  }
+
+  &::view-transition-old(site-header) {
+    display: block;
+    z-index: 1;
+    mix-blend-mode: normal;
+    animation: work-leave 0.3s ease-out both;
+  }
+}
+
+html:active-view-transition-type(from-header) {
+  & :is(.work-screen, .work-target) {
+    view-transition-name: work-screen;
+    view-transition-class: work-card;
+  }
+
+  &:has(.work-screen) footer {
+    view-transition-name: work-footer;
+    view-transition-class: work-page;
+  }
+
+  &::view-transition-old(.work-page) {
+    animation: work-leave 1ms linear 0.2s both;
+  }
+
+  &::view-transition-image-pair(.work-card) {
+    animation:
+      work-corners var(--work-time) var(--work-ease) reverse both,
+      work-darken 0.2s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

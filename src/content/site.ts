@@ -9,7 +9,6 @@ export const site = {
   phone: "+258 84 623 8801",
   whatsapp: "https://wa.me/258846238801",
   linkedin: "https://www.linkedin.com/in/filipe-sitoe/",
-  /** PDF in the public/ folder, opened in a new tab. */
   cv: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/cv/Filipe-Sitoe-CV.pdf`,
 };
 
@@ -20,7 +19,7 @@ export const hero = {
   },
   coder: {
     title: "<coder>",
-    text: "Full stack developer who turns designs into fast, reliable web platforms.",
+    text: "Full stack developer who builds fast, reliable web platforms.",
   },
   greeting: "Hi, I'm Filipe Sitoe.",
   intro:
@@ -46,7 +45,6 @@ export const disciplines = [
   },
 ];
 
-/** Shown below the disciplines in "What I do". Add more areas to a group's `items`. */
 export const otherSkills = {
   title: "Other skills",
   text: "Beyond websites and web platforms, I also take on work in these areas.",

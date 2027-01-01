@@ -84,16 +84,6 @@ export function FileTextIcon(props: IconProps) {
   );
 }
 
-
-/** Solid, to match the LinkedIn icon at the other end of the header. */
-export function HomeIcon(props: IconProps) {
-  return (
-    <BrandIcon {...props}>
-      <path d="M12.99.86a1.55 1.55 0 0 0-1.98 0L.55 9.6A1.55 1.55 0 0 0 0 10.8v11.4C0 23.2.8 24 1.8 24h6.7v-7.8c0-.66.54-1.2 1.2-1.2h4.6c.66 0 1.2.54 1.2 1.2V24h6.7c1 0 1.8-.8 1.8-1.8V10.8c0-.46-.2-.9-.55-1.2z" />
-    </BrandIcon>
-  );
-}
-
 export function MailIcon(props: IconProps) {
   return (
     <Icon {...props}>

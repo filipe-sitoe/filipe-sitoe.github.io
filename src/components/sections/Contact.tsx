@@ -1,7 +1,10 @@
 import { Container } from "@/components/layout/Container";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { LinkedInIcon, MailIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { darkPill } from "@/components/ui/pill";
 import { site } from "@/content/site";
-import { revealDelay } from "@/lib/reveal";
+import { cn } from "@/lib/cn";
+import { reveal } from "@/lib/reveal";
 
 const links = [
   { label: "LinkedIn", href: site.linkedin, Icon: LinkedInIcon },
@@ -9,10 +12,6 @@ const links = [
 ];
 
 export function Contact() {
-  // The section and the footer together fill the screen below the 4rem header, so at the
-  // bottom of the page the content sits centred between the header and the footer.
-  // The padding is only a minimum for short screens. lvh: the browser bar is hidden there.
-  // +1px tucks the top edge under the header: at 150% zoom it otherwise showed as a grey line.
   return (
     <section
       id="contact"
@@ -22,20 +21,16 @@ export function Contact() {
       <Container className="py-16 text-center">
         <h2
           id="contact-title"
-          data-reveal
+          {...reveal()}
           className="text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-none font-semibold tracking-[-0.045em]"
         >
           {"Let's work together."}
         </h2>
-        <p
-          data-reveal
-          style={revealDelay(100)}
-          className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-balance text-white/60"
-        >
+        <p {...reveal(100)} className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-balance text-white/60">
           Have a project in mind or an opportunity to discuss? Send me a message.
         </p>
 
-        <div data-reveal style={revealDelay(200)} className="mt-12">
+        <div {...reveal(200)} className="mt-12">
           <a
             href={`mailto:${site.email}`}
             className="group mx-auto inline-flex max-w-full items-center gap-3 text-xl font-medium tracking-tight sm:text-3xl"
@@ -47,19 +42,13 @@ export function Contact() {
           </a>
         </div>
 
-        <ul data-reveal style={revealDelay(300)} className="mt-12 flex flex-wrap justify-center gap-3">
+        <ul {...reveal(300)} className="mt-12 flex flex-wrap justify-center gap-3">
           {links.map(({ label, href, Icon }) => (
             <li key={label}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-[15px] font-medium text-white/85 transition-colors hover:border-white hover:text-white"
-              >
+              <ExternalLink href={href} className={cn(darkPill, "h-11 gap-2 px-5 text-[15px] font-medium")}>
                 <Icon className="size-4" />
                 {label}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              </ExternalLink>
             </li>
           ))}
         </ul>

@@ -18,7 +18,6 @@ import strongMindsLogo from "@/assets/projects/design/strong-minds-logo.webp";
 import eltonMuthombene from "@/assets/projects/elton-muthombene.webp";
 import type { Project } from "./projects";
 
-/** Development section of the "More projects" page. Same fields as the homepage projects. */
 export const developmentProjects: Project[] = [
   {
     name: "Elton Muthombene",
@@ -36,15 +35,12 @@ export const developmentProjects: Project[] = [
 export type DesignPiece = {
   title: string;
   image: StaticImageData;
-  /** Cut-out image: shown in its own shape, without rounded corners or an outline. */
   cutout?: boolean;
 };
 
 export type GraphicProject = {
   client: string;
-  /** Text under the client's name. */
   caption: string;
-  /** Shown side by side, in any proportion. */
   pieces: DesignPiece[];
 };
 
@@ -99,12 +95,10 @@ export const graphicDesign: GraphicProject[] = [
   },
 ];
 
-// Not `import: "default"`: Turbopack returns undefined for images with it (Next.js 16.4).
 const slideModules = import.meta.glob<{ default: StaticImageData }>("/src/assets/projects/design/slides/**/*.webp", {
   eager: true,
 });
 
-/** Every image in src/assets/projects/design/slides/<folder>/, ordered by file name (01.webp, 02.webp…). */
 function slidesIn(folder: string) {
   const slides = Object.entries(slideModules)
     .filter(([path]) => path.includes(`/slides/${folder}/`))
@@ -119,7 +113,6 @@ function slidesIn(folder: string) {
 export type Presentation = {
   name: string;
   event: string;
-  /** The first slide is the cover. */
   slides: StaticImageData[];
 };
 
@@ -151,4 +144,18 @@ export const technicalDrawings: DesignPiece[] = [
   { title: "Orthographic projections", image: drawingG25Views },
   { title: "Dimensioned part drawing", image: drawingC15 },
   { title: "Three-view drawing", image: drawingF11 },
+];
+
+export type WorkPreview = {
+  image: StaticImageData;
+  cutout?: boolean;
+};
+
+export const workPreviews: WorkPreview[] = [
+  { image: mbchMockup },
+  { image: eltonMuthombene },
+  { image: jacmCover },
+  { image: slidesIn("nasa-space-apps-challenge")[0] },
+  { image: slidesIn("hackathon-de-saude-digital")[0] },
+  { image: malitoLabel500ml, cutout: true },
 ];

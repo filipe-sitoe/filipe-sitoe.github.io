@@ -1,14 +1,20 @@
 import { cn } from "@/lib/cn";
+import { reveal } from "@/lib/reveal";
 
-/** Small centred title between two rules, e.g. "SELECTED WORK". The rules grow out when revealed. */
-export function SectionHeading({ id, children, className }: { id: string; children: string; className?: string }) {
+type SectionHeadingProps = { id: string; children: string; className?: string };
+
+export function SectionHeading({ id, children, className }: SectionHeadingProps) {
   return (
-    <div data-reveal className={cn("flex items-center gap-6", className)}>
-      <span aria-hidden="true" className="reveal-grow h-px flex-1 origin-right bg-current opacity-15" />
+    <div {...reveal()} className={cn("flex items-center gap-6", className)}>
+      <Rule className="origin-right" />
       <h2 id={id} className="text-[13px] font-medium tracking-[0.22em] uppercase">
         {children}
       </h2>
-      <span aria-hidden="true" className="reveal-grow h-px flex-1 origin-left bg-current opacity-15" />
+      <Rule className="origin-left" />
     </div>
   );
+}
+
+function Rule({ className }: { className: string }) {
+  return <span aria-hidden="true" className={cn("reveal-grow h-px flex-1 bg-current opacity-15", className)} />;
 }

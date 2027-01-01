@@ -1,37 +1,27 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { LinkedInIcon } from "@/components/ui/icons";
 import { site } from "@/content/site";
 import { Container } from "./Container";
-import { HomeLink } from "./HomeLink";
 
-const navigation = [
+const sections = [
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
-const linkClass = "transition-colors hover:text-white";
+type HeaderProps = { isHome: boolean; corner?: ReactNode };
 
-export function Header({ isHome }: { isHome: boolean }) {
+export function Header({ isHome, corner }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 bg-ink text-white">
-      <Container className="relative flex h-16 items-center justify-center gap-7 sm:gap-10">
-        {!isHome && <HomeLink />}
+      {corner}
+      <Container className="flex h-16 items-center justify-center gap-7 max-[359px]:gap-5 sm:gap-10">
         <nav aria-label="Main">
-          <ul className="flex items-center gap-7 text-[15px] text-white/75 sm:gap-10">
-            {navigation.map(({ id, label }) => (
+          <ul className="flex items-center gap-7 text-[15px] text-white/75 max-[359px]:gap-5 sm:gap-10">
+            {sections.map(({ id, label }) => (
               <li key={id}>
-                {/* Every page has the Contact section (see PageShell.tsx); the others are on the homepage.
-                    Plain anchors within the page: <Link> does not scroll to the same section twice in a row. */}
-                {isHome || id === "contact" ? (
-                  <a href={`#${id}`} className={linkClass}>
-                    {label}
-                  </a>
-                ) : (
-                  <Link href={`/#${id}`} className={linkClass}>
-                    {label}
-                  </Link>
-                )}
+                <SectionLink id={id} label={label} isOnThisPage={isHome || id === "contact"} />
               </li>
             ))}
           </ul>
@@ -48,5 +38,21 @@ export function Header({ isHome }: { isHome: boolean }) {
         </a>
       </Container>
     </header>
+  );
+}
+
+type SectionLinkProps = { id: string; label: string; isOnThisPage: boolean };
+
+function SectionLink({ id, label, isOnThisPage }: SectionLinkProps) {
+  const className = "transition-colors hover:text-white";
+
+  return isOnThisPage ? (
+    <a href={`#${id}`} className={className}>
+      {label}
+    </a>
+  ) : (
+    <Link href={`/#${id}`} className={className}>
+      {label}
+    </Link>
   );
 }

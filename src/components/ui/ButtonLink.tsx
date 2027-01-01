@@ -6,7 +6,7 @@ const variants = {
   secondary: "border border-border bg-background text-foreground hover:border-foreground/30",
 };
 
-export type ButtonVariant = keyof typeof variants;
+type ButtonVariant = keyof typeof variants;
 
 export function buttonClass(variant: ButtonVariant, className?: string) {
   return cn(

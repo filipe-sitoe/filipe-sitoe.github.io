@@ -1,7 +1,7 @@
+import { Hero } from "@/components/hero/Hero";
 import { PageShell } from "@/components/layout/PageShell";
-import { PersonJsonLd } from "@/components/PersonJsonLd";
 import { About } from "@/components/sections/About";
-import { Hero } from "@/components/sections/Hero";
+import { PersonJsonLd } from "@/components/sections/PersonJsonLd";
 import { Work } from "@/components/sections/Work";
 
 export default function HomePage() {

@@ -1,20 +1,19 @@
-import type { ReactNode } from "react";
-import { Scrollbar } from "@/components/Scrollbar";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import { type ReactNode, ViewTransition } from "react";
+import { PageStart } from "@/components/effects/PageStart";
 import { Contact } from "@/components/sections/Contact";
 import { cn } from "@/lib/cn";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { Scrollbar } from "./Scrollbar";
 
 type PageShellProps = {
   isHome?: boolean;
-  /** Black background for the whole page, with a white scrollbar over it. */
   dark?: boolean;
+  headerCorner?: ReactNode;
   children: ReactNode;
 };
 
-/** What every page shares: header, Contact section and footer around the page's own sections. */
-export function PageShell({ isHome = false, dark = false, children }: PageShellProps) {
+export function PageShell({ isHome = false, dark = false, headerCorner, children }: PageShellProps) {
   return (
     <>
       <a
@@ -23,19 +22,21 @@ export function PageShell({ isHome = false, dark = false, children }: PageShellP
       >
         Skip to content
       </a>
-      <Header isHome={isHome} />
-      <main id="main" className={cn(dark && "bg-ink text-white")}>
-        <div className="relative">
-          {children}
-          <Scrollbar dark={dark} />
-        </div>
-        <div className="relative">
-          <Contact />
-          <Scrollbar dark />
-        </div>
-      </main>
+      <Header isHome={isHome} corner={headerCorner} />
+      <ViewTransition exit={{ "open-work": "work-page", "close-work": "work-page", default: "none" }} default="none">
+        <main id="main" className={cn(dark && "bg-ink text-white")}>
+          <div className="relative">
+            {children}
+            <Scrollbar dark={dark} />
+          </div>
+          <div className="relative">
+            <Contact />
+            <Scrollbar dark />
+          </div>
+        </main>
+      </ViewTransition>
       <Footer />
-      <ScrollReveal />
+      <PageStart />
     </>
   );
 }

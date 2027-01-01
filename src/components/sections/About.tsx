@@ -1,7 +1,10 @@
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { disciplines, otherSkills } from "@/content/site";
-import { revealDelay } from "@/lib/reveal";
+import { cn } from "@/lib/cn";
+import { reveal } from "@/lib/reveal";
+
+const card = "rounded-2xl bg-surface p-8 sm:p-10";
 
 export function About() {
   return (
@@ -12,52 +15,47 @@ export function About() {
         </SectionHeading>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {disciplines.map((discipline, index) => (
-            <article
-              key={discipline.title}
-              data-reveal
-              style={revealDelay(index * 140)}
-              className="rounded-2xl bg-surface p-8 sm:p-10"
-            >
-              <h3 className="text-2xl font-semibold tracking-tight">{discipline.title}</h3>
-              <p className="mt-3 leading-relaxed text-pretty text-muted">{discipline.text}</p>
-
-              <dl className="mt-8 space-y-5 border-t border-foreground/10 pt-6">
-                {discipline.groups.map((group) => (
-                  <div key={group.label}>
-                    <dt className="text-sm text-subtle">{group.label}</dt>
-                    <dd className="mt-2 text-[15px] leading-relaxed">{group.items.join(", ")}</dd>
-                  </div>
-                ))}
-              </dl>
+          {disciplines.map(({ title, text, groups }, index) => (
+            <article key={title} {...reveal(index * 140)} className={card}>
+              <Summary title={title} text={text} />
+              <SkillGroups groups={groups} className="mt-8" />
             </article>
           ))}
 
-          <article
-            data-reveal
-            style={revealDelay(disciplines.length * 140)}
-            className="rounded-2xl bg-surface p-8 sm:p-10 md:col-span-2"
-          >
-            {/* Column gap = 2 × (40px card padding + half the 24px grid gap), so the skills
-                line up with the Developer card above. */}
+          <article {...reveal(disciplines.length * 140)} className={cn(card, "md:col-span-2")}>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-[104px]">
               <div>
-                <h3 className="text-2xl font-semibold tracking-tight">{otherSkills.title}</h3>
-                <p className="mt-3 leading-relaxed text-pretty text-muted">{otherSkills.text}</p>
+                <Summary title={otherSkills.title} text={otherSkills.text} />
               </div>
-
-              <dl className="space-y-5 border-t border-foreground/10 pt-6 md:border-t-0 md:pt-0">
-                {otherSkills.groups.map((group) => (
-                  <div key={group.label}>
-                    <dt className="text-sm text-subtle">{group.label}</dt>
-                    <dd className="mt-2 text-[15px] leading-relaxed">{group.items.join(", ")}</dd>
-                  </div>
-                ))}
-              </dl>
+              <SkillGroups groups={otherSkills.groups} className="md:border-t-0 md:pt-0" />
             </div>
           </article>
         </div>
       </Container>
     </section>
+  );
+}
+
+function Summary({ title, text }: { title: string; text: string }) {
+  return (
+    <>
+      <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
+      <p className="mt-3 leading-relaxed text-pretty text-muted">{text}</p>
+    </>
+  );
+}
+
+type SkillGroupsProps = { groups: { label: string; items: string[] }[]; className: string };
+
+function SkillGroups({ groups, className }: SkillGroupsProps) {
+  return (
+    <dl className={cn("space-y-5 border-t border-foreground/10 pt-6", className)}>
+      {groups.map(({ label, items }) => (
+        <div key={label}>
+          <dt className="text-sm text-subtle">{label}</dt>
+          <dd className="mt-2 text-[15px] leading-relaxed">{items.join(", ")}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
